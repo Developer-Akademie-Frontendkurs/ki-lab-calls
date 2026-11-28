@@ -1,0 +1,205 @@
+{
+  "name": "KI Lab - Schönröst Probeabo",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Schönröst Probe Abo",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Vorname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Nachname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Straße",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Hausnummer",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Postleitzahl",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ort",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telefonnummer"
+            },
+            {
+              "fieldLabel": "E-Mail",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "58765db8-cf3d-4b84-962b-f68bfcdc3b08",
+      "name": "On form submission",
+      "webhookId": "3377e93b-7939-410d-94fa-0dec661a5998"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI",
+          "mode": "list",
+          "cachedResultName": "Versand Probepackete",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Tabellenblatt1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "vornamen": "={{ $json.Vorname }}",
+            "name": "={{ $json.Nachname }}",
+            "straße": "={{ $json['Straße'] }} {{ $json.Hausnummer }}",
+            "plz": "={{ $json.Postleitzahl }}",
+            "stadt": "={{ $json.Ort }}",
+            "telefon": "={{ $json.Telefonnummer }}",
+            "email": "={{ $json['E-Mail'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "vornamen",
+              "displayName": "vornamen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "straße",
+              "displayName": "straße",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "plz",
+              "displayName": "plz",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "stadt",
+              "displayName": "stadt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefon",
+              "displayName": "telefon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "versendet",
+              "displayName": "versendet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "465e1970-5841-4ad8-8874-5daee205fd00",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9YDtaERQxjxKX9cR",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5359e518-7aba-4f11-9748-74aff419c420",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bc82279b57eaa48239bc0f294909f519d7e1745a39afe4fc25ff4800da60e890"
+  },
+  "nodeGroups": [],
+  "id": "AJkkywcBXf8e3YEo",
+  "tags": []
+}

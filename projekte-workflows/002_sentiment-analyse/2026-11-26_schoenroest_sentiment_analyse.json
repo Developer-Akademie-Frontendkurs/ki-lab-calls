@@ -1,0 +1,233 @@
+{
+  "name": "KI Lab - Schönröst Sentiment Analyse",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Wie hat dir das Probeabo gefallen?",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Namen",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Deine Nachricht",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "29505b71-2070-4fc2-b8de-ac03a880c4da",
+      "name": "On form submission",
+      "webhookId": "927c9480-367d-4d5d-85b2-0ee28f867365"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1velEp8hMu4pRchvD5-4EUtQEZ5a-9mycwF3CZdCUMZw",
+          "mode": "list",
+          "cachedResultName": "Probeabo Sentiment Analyse",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1velEp8hMu4pRchvD5-4EUtQEZ5a-9mycwF3CZdCUMZw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Tabellenblatt1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1velEp8hMu4pRchvD5-4EUtQEZ5a-9mycwF3CZdCUMZw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('On form submission').item.json.Namen }}",
+            "Nachricht": "={{ $('On form submission').item.json['Deine Nachricht'] }}",
+            "Bewertung": "={{ $('Basic LLM Chain').item.json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nachricht",
+              "displayName": "Nachricht",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Bewertung",
+              "displayName": "Bewertung",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1184,
+        16
+      ],
+      "id": "8b8e8c81-a103-4ba9-9d58-6a8f7711b00c",
+      "name": "Append row in sheet",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9YDtaERQxjxKX9cR",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        864,
+        16
+      ],
+      "id": "c3a67c0e-f535-4f88-a7fd-ae40c959999b",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Deine Nachricht'] }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Du bist ein Spezialist für Sentiment Analysen. Du findest aus dem Input heraus ob die Nachricht positivm neutral oder negativ ist.\n\nDu gibst nur ein Wort zurück"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        384,
+        176
+      ],
+      "id": "93c66673-81d5-4063-b289-a0e0c2989cc5",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        384,
+        368
+      ],
+      "id": "9fab685e-f343-40bd-a8d7-f74d538e1871",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "egEET8XRlNMxsYg6",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f67f70dc-93d0-4230-a8a0-fcb225a20071",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bc82279b57eaa48239bc0f294909f519d7e1745a39afe4fc25ff4800da60e890"
+  },
+  "nodeGroups": [],
+  "id": "MD0JBYvcEynFOKuE",
+  "tags": []
+}

@@ -32,4 +32,6 @@ curl -fsSL https://get.n8n.io | sh
 > [!IMPORTANT]
 > Unter Windows funktioniert der Befehl nicht in der Eingabeaufforderung oder PowerShell. Nutzt stattdessen die Git Bash aus [Git für Windows](https://git-scm.com/downloads/win).
 
-Eine Schritt-für-Schritt-Anleitung inklusive Video findest du in [Erste Schritte mit n8n](call-documentations/2026-10-29_erste-schritte-mit-n8n.md).
+Eine ausführliche Anleitung zur Installation und Einrichtung von n8n findest du in [n8n-einrichtung.md](n8n-einrichtung.md).
+
+Eine Schritt-für-Schritt-Anleitung inklusive Video findest du außerdem in [Erste Schritte mit n8n](call-documentations/2026-10-29_erste-schritte-mit-n8n.md).
