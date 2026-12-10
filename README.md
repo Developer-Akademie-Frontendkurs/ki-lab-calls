@@ -14,6 +14,7 @@ Die Schwerpunkte des Calls sind:
 | [`call-documentations/`](call-documentations/) | Zusammenfassungen der einzelnen Calls, sortiert nach Datum |
 | [`projekte-workflows/`](projekte-workflows/) | Die Projekte aus den Calls, ein Ordner pro Projekt mit eigener README |
 | [`n8n/`](n8n/) | Konfiguration der lokalen n8n-Instanz aus dem Call |
+| [`schoenroest/`](schoenroest/) | Website der Kaffeerösterei Schönröst (Vanilla HTML, CSS und JavaScript), von der aus unsere n8n-Formulare verlinkt werden |
 
 ## So steigst du ein
 

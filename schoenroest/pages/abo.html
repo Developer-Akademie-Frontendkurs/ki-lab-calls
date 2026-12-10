@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Abo | Schönröst Kaffee</title>
+		<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+		/>
+		<link rel="stylesheet" href="../style.css" />
+		<link rel="stylesheet" href="../css/abo.css" />
+		<script src="../script.js" defer></script>
+	</head>
+	<body>
+		<!-- Navigation -->
+		<header class="site-header">
+			<nav class="site-nav container" aria-label="Hauptnavigation">
+				<a class="logo" href="../index.html">
+					<img src="../assets/img/logo.svg" alt="" width="28" height="28" />
+					<span>Schönröst</span>
+				</a>
+				<div class="site-nav__links">
+					<a href="../index.html#kaffee">Kaffee</a>
+					<a href="../index.html#roesterei">Rösterei</a>
+					<a href="#top" aria-current="page">Abo</a>
+					<a href="../index.html#besuch">Besuchen</a>
+				</div>
+				<div class="site-nav__actions">
+					<button class="icon-btn" type="button" aria-label="Suchen">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1916" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="M20 20l-4-4"></path>
+						</svg>
+					</button>
+					<a class="cart-btn" href="#warenkorb">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M5 7h14l-1.5 12h-11z"></path>
+							<path d="M9 7a3 3 0 0 1 6 0"></path>
+						</svg>
+						Warenkorb (<span data-cart-count>0</span>)
+					</a>
+				</div>
+			</nav>
+		</header>
+
+		<main>
+			<!-- Hero -->
+			<section id="top" class="abo-hero container">
+				<div class="abo-hero__content">
+					<a class="back-link" href="../index.html">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<path d="M19 12H5M11 6l-6 6 6 6"></path>
+						</svg>
+						Zurück zur Startseite
+					</a>
+					<p class="eyebrow">Das Schönröst-Abo</p>
+					<h1 class="heading-xl">Dein Kaffee.<br />Dein Rhythmus.</h1>
+					<p class="lead">
+						Probier dich erst kostenlos durch unsere Röstungen – und lass dir deinen Lieblingskaffee danach ganz automatisch nach Hause liefern.
+						Frisch geröstet, in deinem Turnus.
+					</p>
+					<div class="button-group">
+						<a class="btn btn--primary" href="#probepaket">Probepaket kostenlos</a>
+						<a class="btn btn--outline" href="#abo-starten">Abo starten</a>
+					</div>
+				</div>
+				<div class="image-placeholder" role="img" aria-label="Platzhalter für ein Bild">
+					<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5E5850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect x="3" y="4" width="18" height="16" rx="2"></rect>
+						<circle cx="9" cy="10" r="2"></circle>
+						<path d="M21 16l-5-5-9 9"></path>
+					</svg>
+					<span>[Bild: Kaffee-Abo / Lieferung]</span>
+				</div>
+			</section>
+
+			<!-- So funktioniert's -->
+			<section class="how-it-works" aria-label="So funktioniert's">
+				<ol class="how-it-works__list container">
+					<li>
+						<span class="number">01</span>
+						<h3>Kostenlos probieren</h3>
+						<p>Bestell einmalig unser Probepaket und finde heraus, welche Röstung zu dir passt.</p>
+					</li>
+					<li>
+						<span class="number">02</span>
+						<h3>Sorte und Turnus wählen</h3>
+						<p>Lege fest, welchen Kaffee du möchtest und wie oft er bei dir ankommen soll.</p>
+					</li>
+					<li>
+						<span class="number">03</span>
+						<h3>Frisch geliefert</h3>
+						<p>Wir rösten und versenden automatisch. Pausieren oder kündigen geht jederzeit.</p>
+					</li>
+				</ol>
+			</section>
+
+			<!-- Angebote -->
+			<section class="offers container section">
+				<!-- Probepaket -->
+				<article id="probepaket" class="offer offer--light">
+					<div class="offer__head">
+						<div class="offer__title">
+							<p class="eyebrow eyebrow--dark">Zum Kennenlernen</p>
+							<h2>Probepaket</h2>
+						</div>
+						<span class="badge badge--dark">Einmalig kostenlos</span>
+					</div>
+					<div class="bag-group">
+						<div class="bag"><span class="bag__label">Schönröst</span></div>
+						<div class="bag bag--large bag--roast"><span class="bag__label">Schönröst</span></div>
+						<div class="bag bag--bean"><span class="bag__label">Schönröst</span></div>
+					</div>
+					<ul class="check-list">
+						<li>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+							3 Sorten à [Menge] g zum Probieren
+						</li>
+						<li>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+							Einmalig pro Person, kein Abo nötig
+						</li>
+						<li>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+							Endet automatisch – keine Kündigung nötig
+						</li>
+					</ul>
+					<div class="offer__action">
+						<!-- Hier die URL deines n8n-Formulars eintragen (siehe README) -->
+						<a class="btn btn--dark btn--large btn--full" href="https://n8n.example.com/form/schoenroest-probepaket" target="_blank" rel="noopener">
+							Probepaket kostenlos anfordern
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+								<path d="M7 17L17 7M9 7h8v8"></path>
+							</svg>
+						</a>
+						<span class="offer__hint">Du wirst zu unserem Bestellformular weitergeleitet.</span>
+					</div>
+				</article>
+
+				<!-- Abo -->
+				<article id="abo-starten" class="offer offer--dark">
+					<div class="offer__head">
+						<div class="offer__title">
+							<p class="eyebrow eyebrow--light">Regelmäßig frisch</p>
+							<h2>Kaffee-Abo</h2>
+						</div>
+						<span class="badge badge--outline">ab € [Preis] / Lieferung</span>
+					</div>
+					<div class="rhythm">
+						<span class="rhythm__intro">Wähle deinen Turnus im nächsten Schritt:</span>
+						<ul class="rhythm__options">
+							<li class="rhythm__option">
+								<span class="rhythm__value">1</span>
+								<span class="rhythm__unit">Woche</span>
+							</li>
+							<li class="rhythm__option rhythm__option--popular">
+								<span class="rhythm__badge">Beliebt</span>
+								<span class="rhythm__value">2</span>
+								<span class="rhythm__unit">Wochen</span>
+							</li>
+							<li class="rhythm__option">
+								<span class="rhythm__value">4</span>
+								<span class="rhythm__unit">Wochen</span>
+							</li>
+						</ul>
+					</div>
+					<ul class="check-list check-list--light">
+						<li>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+							Sorte und Menge frei wählbar
+						</li>
+						<li>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+							Jederzeit pausieren oder kündigen
+						</li>
+						<li>
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+							Immer aus der aktuellen Röstung
+						</li>
+					</ul>
+					<div class="offer__action">
+						<!-- Hier die URL deines n8n-Formulars eintragen (siehe README) -->
+						<a class="btn btn--primary btn--large btn--full" href="https://n8n.example.com/form/schoenroest-abo" target="_blank" rel="noopener">
+							Abo abschließen
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+								<path d="M7 17L17 7M9 7h8v8"></path>
+							</svg>
+						</a>
+						<span class="offer__hint">Du wirst zu unserem Bestellformular weitergeleitet.</span>
+					</div>
+				</article>
+			</section>
+
+			<!-- FAQ -->
+			<section class="faq container">
+				<div class="faq__intro">
+					<p class="eyebrow">Häufige Fragen</p>
+					<h2 class="heading-m">Gut zu wissen.</h2>
+				</div>
+				<div class="faq__list">
+					<details class="faq__item">
+						<summary>Ist das Probepaket wirklich kostenlos?</summary>
+						<p>Ja, einmalig pro Person. [Bedingungen ergänzen, z. B. Versandkosten.]</p>
+					</details>
+					<details class="faq__item">
+						<summary>Muss ich nach dem Probepaket ein Abo abschließen?</summary>
+						<p>Nein. Das Probepaket endet automatisch, ein Abo schließt du nur ab, wenn du möchtest.</p>
+					</details>
+					<details class="faq__item">
+						<summary>Kann ich Turnus oder Sorte später ändern?</summary>
+						<p>[Antwort ergänzen]</p>
+					</details>
+					<details class="faq__item">
+						<summary>Wie pausiere oder kündige ich mein Abo?</summary>
+						<p>[Antwort ergänzen, z. B. per E-Mail an [E-Mail]]</p>
+					</details>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer mit Newsletter -->
+		<footer class="site-footer">
+			<div class="site-footer__inner container">
+				<div class="newsletter">
+					<div class="newsletter__intro">
+						<p class="eyebrow eyebrow--light">Unser Newsletter</p>
+						<h2>Frisch aus der Rösterei.</h2>
+						<p>Neue Röstungen und Aktionen – einmal im Monat per E-Mail.</p>
+					</div>
+					<form class="newsletter__form" data-newsletter-form>
+						<label class="visually-hidden" for="nl-email">E-Mail-Adresse</label>
+						<input class="newsletter__input" id="nl-email" name="email" type="email" placeholder="deine@email.de" required />
+						<button class="btn btn--primary" type="submit">Anmelden</button>
+						<label class="newsletter__consent" for="nl-privacy">
+							<input id="nl-privacy" name="privacy" type="checkbox" required />
+							<span>
+								Ich habe die <a href="#datenschutz">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten für den
+								Newsletter einverstanden.
+							</span>
+						</label>
+						<p class="newsletter__message" data-newsletter-message aria-live="polite"></p>
+					</form>
+				</div>
+				<div class="footer-bottom">
+					<span class="footer-bottom__logo">Schönröst</span>
+					<div class="footer-bottom__links">
+						<a href="#impressum">Impressum</a>
+						<a href="#datenschutz">Datenschutz</a>
+						<a href="#agb">AGB</a>
+						<a href="#instagram">Instagram</a>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

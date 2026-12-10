@@ -14,6 +14,7 @@ Zielgruppe sind Lernende: Inhalte werden auf **Deutsch** verfasst, didaktisch un
 - `projekte-workflows/`: Die im Call erarbeiteten Projekte. **Ein Unterordner pro Projekt, jeweils mit `README.md`.** Weiterer Inhalt ist je nach Projekt unterschiedlich und bewusst nicht vorgegeben.
 - `docs/`: Interne Dokumentation über das Repo selbst, **nur lokal** (per `.gitignore` ausgeschlossen, nicht im Remote-Repo). Entscheidungen werden als ADR in `docs/adr/` festgehalten (Vorlage und Übersicht in `docs/adr/README.md`). Bei neuen Entscheidungen einen neuen ADR anlegen und in die Übersicht eintragen, bestehende ADRs nicht umschreiben. Da Teilnehmer `docs/` nicht sehen, aus `README.md` und anderen versionierten Dateien nicht darauf verlinken.
 - `README.md`: Einstiegsseite für Teilnehmer. Bei neuen Ordnern oder geändertem Einstieg mitpflegen.
+- `schoenroest/`: Website der fiktiven Kaffeerösterei Schönröst, um die sich die Projekte drehen. Bewusst **Vanilla HTML, CSS und JavaScript** ohne Framework und Build-Schritt. Struktur: `index.html` (Startseite), weitere Seiten in `pages/`, globale Styles in `style.css` (Design-Tokens als CSS-Variablen in `:root`), seitenspezifische Styles in `css/<seite>.css`, gemeinsames JS in `script.js`, Bilder in `assets/img/`. Header und Footer sind in jeder Seite dupliziert und müssen bei Änderungen überall angepasst werden. Details in `schoenroest/README.md`.
 - `n8n/`: Lokale n8n-Instanz, erzeugt vom offiziellen One-Line-Setup (`curl -fsSL https://get.n8n.io | sh`, Script `get-n8n.sh`).
 
 ## Lokale n8n-Instanz
