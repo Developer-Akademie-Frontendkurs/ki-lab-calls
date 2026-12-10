@@ -1,6 +1,7 @@
 ./**/.env
 .env
 /docs/
+/.vscode
 
 n8n-start.sh
 n8n-stop.sh

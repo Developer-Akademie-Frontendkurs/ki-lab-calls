@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Abo-Seite (pages/abo.html)
+   ========================================================================== */
+
+/* --- Hero ---------------------------------------------------------------- */
+.abo-hero {
+	padding-top: 72px;
+	padding-bottom: 96px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 56px;
+	align-items: center;
+}
+
+.abo-hero__content {
+	flex: 1 1 480px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 28px;
+}
+
+.abo-hero__content .heading-xl {
+	font-size: clamp(44px, 6vw, 80px);
+}
+
+.abo-hero__content .lead {
+	max-width: 620px;
+}
+
+.back-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--color-bean);
+	text-decoration: none;
+}
+
+.abo-hero .image-placeholder {
+	flex: 1 1 440px;
+	height: 480px;
+}
+
+/* --- So funktioniert's --------------------------------------------------- */
+.how-it-works {
+	border-top: 1px solid var(--color-line);
+	border-bottom: 1px solid var(--color-line);
+}
+
+.how-it-works__list {
+	margin: 0 auto;
+	padding-top: 72px;
+	padding-bottom: 72px;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 40px;
+}
+
+.how-it-works__list li {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.how-it-works__list h3 {
+	font-size: 24px;
+	letter-spacing: -0.02em;
+}
+
+.how-it-works__list p {
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--color-bean);
+}
+
+/* --- Angebote: Probepaket und Abo ---------------------------------------- */
+.offers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: 24px;
+}
+
+.offer {
+	padding: 48px;
+	border-radius: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.offer--light {
+	background: var(--color-crema);
+}
+
+.offer--dark {
+	background: var(--color-espresso);
+	color: var(--color-milk);
+}
+
+.offer__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.offer__title {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.offer__title h2 {
+	font-size: 40px;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+.badge {
+	padding: 8px 14px;
+	border-radius: var(--radius-pill);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.badge--dark {
+	background: var(--color-espresso);
+	color: var(--color-milk);
+}
+
+.badge--outline {
+	border: 1px solid var(--color-line-dark);
+}
+
+.offer .bag-group {
+	height: 200px;
+	padding-bottom: 28px;
+	border-radius: 20px;
+	background: var(--color-milk);
+}
+
+.offer .bag {
+	width: 80px;
+	height: 112px;
+}
+
+.offer .bag--large {
+	width: 92px;
+	height: 132px;
+}
+
+.offer .bag__label {
+	padding: 5px 7px;
+	font-size: 9px;
+}
+
+.offer .bag--large .bag__label {
+	font-size: 10px;
+}
+
+.offer__action {
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.offer__hint {
+	font-size: 13px;
+	text-align: center;
+	color: var(--color-crema-text);
+}
+
+.offer--dark .offer__hint {
+	color: var(--color-muted-dark);
+}
+
+/* Auswahl des Lieferrhythmus (nur Anzeige, gewählt wird im Formular) */
+.rhythm {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.rhythm__intro {
+	font-size: 14px;
+	color: var(--color-muted-dark);
+}
+
+.rhythm__options {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.rhythm__option {
+	position: relative;
+	height: 96px;
+	border-radius: 16px;
+	border: 1px solid var(--color-line-dark);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+}
+
+.rhythm__option--popular {
+	border-color: var(--color-roast-light);
+	background: var(--color-espresso-soft);
+}
+
+.rhythm__value {
+	font-family: var(--font-heading);
+	font-size: 26px;
+	font-weight: 600;
+}
+
+.rhythm__unit {
+	font-size: 13px;
+	color: var(--color-muted-dark);
+}
+
+.rhythm__badge {
+	position: absolute;
+	top: -11px;
+	padding: 3px 10px;
+	border-radius: var(--radius-pill);
+	background: var(--color-roast);
+	color: var(--color-white);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+/* --- FAQ ----------------------------------------------------------------- */
+.faq {
+	padding-bottom: var(--section-space);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 48px;
+}
+
+.faq__intro {
+	flex: 1 1 320px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.faq__list {
+	flex: 2 1 560px;
+	min-width: 0;
+	border-top: 1px solid var(--color-line);
+}
+
+.faq__item {
+	padding: 22px 0;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.faq__item summary {
+	cursor: pointer;
+	font-family: var(--font-heading);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.faq__item p {
+	margin-top: 12px;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--color-bean);
+}
+
+@media (max-width: 640px) {
+	.abo-hero .image-placeholder {
+		height: 320px;
+	}
+
+	.offer {
+		padding: 32px 24px;
+	}
+
+	.offer__head {
+		flex-wrap: wrap;
+	}
+
+	.offer__title h2 {
+		font-size: 32px;
+	}
+}
