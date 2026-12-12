@@ -1,0 +1,266 @@
+{
+  "name": "KI Lab - Schönröst Probeabo",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Schönröst Probe Abo",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Vorname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Nachname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Straße",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Hausnummer",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Postleitzahl",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ort",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telefonnummer"
+            },
+            {
+              "fieldLabel": "E-Mail",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "58765db8-cf3d-4b84-962b-f68bfcdc3b08",
+      "name": "On form submission",
+      "webhookId": "3377e93b-7939-410d-94fa-0dec661a5998"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI",
+          "mode": "list",
+          "cachedResultName": "Versand Probepackete",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Tabellenblatt1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "vornamen": "={{ $json.Vorname }}",
+            "name": "={{ $json.Nachname }}",
+            "straße": "={{ $json['Straße'] }} {{ $json.Hausnummer }}",
+            "plz": "={{ $json.Postleitzahl }}",
+            "stadt": "={{ $json.Ort }}",
+            "telefon": "={{ $json.Telefonnummer }}",
+            "email": "={{ $json['E-Mail'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "vornamen",
+              "displayName": "vornamen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "straße",
+              "displayName": "straße",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "plz",
+              "displayName": "plz",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "stadt",
+              "displayName": "stadt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefon",
+              "displayName": "telefon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "versendet",
+              "displayName": "versendet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "465e1970-5841-4ad8-8874-5daee205fd00",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9YDtaERQxjxKX9cR",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "accounts@oliver-jung.dev",
+        "toEmail": "={{ $json.email }}",
+        "subject": "Deine Probeabo Bestellung bei Schönröst",
+        "emailFormat": "both",
+        "text": "=Hallo  {{ $json.vornamen }},\n\nvielen Dank\n\nwenn nicht, bitte melden\n\nMfG\nDein Schönröst Team",
+        "html": "=<!DOCTYPE html>\n<html lang=\"de\" xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n  <title>{{ $json.subject || 'Benachrichtigung' }}</title>\n</head>\n<body style=\"margin:0; padding:0; background-color:#f4f5f7; font-family:Arial, Helvetica, sans-serif;\">\n\n  <!-- Vorschautext (wird im Posteingang neben dem Betreff angezeigt) -->\n  <div style=\"display:none; max-height:0; overflow:hidden; mso-hide:all;\">\n    {{ $json.preheader || 'Hier ist deine neue Nachricht.' }}\n  </div>\n\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f4f5f7;\">\n    <tr>\n      <td align=\"center\" style=\"padding:32px 16px;\">\n\n        <!-- Container -->\n        <table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%; max-width:600px; background-color:#ffffff; border-radius:8px; overflow:hidden;\">\n\n          <!-- Header -->\n          <tr>\n            <td style=\"background-color:#1f2937; padding:24px 32px;\">\n              <h1 style=\"margin:0; font-size:20px; line-height:28px; color:#ffffff; font-weight:bold;\">\n                {{ $json.headline || 'Deine Firma' }}\n              </h1>\n            </td>\n          </tr>\n\n          <!-- Inhalt -->\n          <tr>\n            <td style=\"padding:32px; color:#374151; font-size:16px; line-height:24px;\">\n              <p style=\"margin:0 0 16px 0;\">Hallo {{ $json.name || '' }},</p>\n\n              <p style=\"margin:0 0 16px 0;\">\n                {{ $json.message || 'Hier steht der Haupttext deiner E-Mail.' }}\n              </p>\n\n              <!-- Info-Box -->\n              <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#f9fafb; border:1px solid #e5e7eb; border-radius:6px; margin:24px 0;\">\n                <tr>\n                  <td style=\"padding:16px 20px; font-size:14px; line-height:22px; color:#374151;\">\n                    <strong>Details</strong><br>\n                    Datum: {{ $now.toFormat('dd.MM.yyyy') }}<br>\n                    Referenz: {{ $json.reference || '–' }}\n                  </td>\n                </tr>\n              </table>\n\n              <!-- Button (bulletproof, funktioniert auch in Outlook) -->\n              <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:8px 0 24px 0;\">\n                <tr>\n                  <td align=\"center\" bgcolor=\"#2563eb\" style=\"border-radius:6px;\">\n                    <a href=\"{{ $json.buttonUrl || 'https://example.com' }}\" target=\"_blank\"\n                       style=\"display:inline-block; padding:12px 28px; font-size:16px; color:#ffffff; text-decoration:none; font-weight:bold; border-radius:6px;\">\n                      {{ $json.buttonText || 'Jetzt ansehen' }}\n                    </a>\n                  </td>\n                </tr>\n              </table>\n\n              <p style=\"margin:0;\">Viele Grüße<br>Dein Team</p>\n            </td>\n          </tr>\n\n          <!-- Footer -->\n          <tr>\n            <td style=\"background-color:#f9fafb; padding:20px 32px; font-size:12px; line-height:18px; color:#6b7280; text-align:center; border-top:1px solid #e5e7eb;\">\n              Diese E-Mail wurde automatisch versendet.<br>\n              Firma GmbH · Musterstraße 1 · 12345 Musterstadt\n            </td>\n          </tr>\n\n        </table>\n        <!-- /Container -->\n\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "863d25b4-e3d3-4bd8-a00d-60a6b3a2f680",
+      "name": "Send an Email",
+      "webhookId": "2e03afd9-543f-44e5-a0ee-2f208b756be6",
+      "credentials": {
+        "smtp": {
+          "id": "02vukmwZq0K7uIQ6",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Vorname": "Manni",
+          "Nachname": "Mammut",
+          "Straße": "Einzeit Straße",
+          "Hausnummer": "2",
+          "Postleitzahl": "12345",
+          "Ort": "Tundra",
+          "Telefonnummer": "",
+          "E-Mail": "manni@oliver-jung.dev",
+          "submittedAt": "2026-12-10T04:23:21.229-05:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "25db4df3-8c14-493c-835b-ce26f69112cc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bc82279b57eaa48239bc0f294909f519d7e1745a39afe4fc25ff4800da60e890"
+  },
+  "nodeGroups": [],
+  "id": "AJkkywcBXf8e3YEo",
+  "tags": []
+}

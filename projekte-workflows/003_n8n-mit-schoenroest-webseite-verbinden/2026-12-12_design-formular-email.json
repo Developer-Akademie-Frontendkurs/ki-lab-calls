@@ -1,0 +1,275 @@
+{
+  "name": "KI Lab - Schönröst Probeabo",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Schönröst Probe Abo",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Vorname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Nachname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Straße",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Hausnummer",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Postleitzahl",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Ort",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telefonnummer"
+            },
+            {
+              "fieldLabel": "E-Mail",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');\n\n:root {\n\t--font-family: 'Inter', system-ui, sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 14px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 16px;\n\t--font-size-header: 32px;\n\t--font-size-paragraph: 16px;\n\t--font-size-link: 13px;\n\t--font-size-error: 13px;\n\t--font-size-html-h1: 32px;\n\t--font-size-html-h2: 24px;\n\t--font-size-html-h3: 20px;\n\t--font-size-html-h4: 16px;\n\t--font-size-html-h5: 14px;\n\t--font-size-html-h6: 12px;\n\t--font-size-subheader: 16px;\n\n\t/* Colors */\n\t--color-background: #F5F3EF;\n\t--color-test-notice-text: #8F3516;\n\t--color-test-notice-bg: #F6EDE6;\n\t--color-test-notice-border: #EAD9CC;\n\t--color-card-bg: #FFFFFF;\n\t--color-card-border: #E2DDD5;\n\t--color-card-shadow: rgba(27, 25, 22, 0.06);\n\t--color-link: #5E5850;\n\t--color-header: #1B1916;\n\t--color-label: #1B1916;\n\t--color-input-border: #D9D3CA;\n\t--color-input-text: #1B1916;\n\t--color-focus-border: #B4471F;\n\t--color-submit-btn-bg: #B4471F;\n\t--color-submit-btn-text: #FFFFFF;\n\t--color-error: #B3261E;\n\t--color-required: #B4471F;\n\t--color-clear-button-bg: #5E5850;\n\t--color-html-text: #5E5850;\n\t--color-html-link: #B4471F;\n\t--color-header-subtext: #5E5850;\n\n\t/* Border Radii */\n\t--border-radius-card: 24px;\n\t--border-radius-input: 12px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 24px;\n\n\t/* Spacing */\n\t--padding-container-top: 64px;\n\t--padding-card: 40px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 24px;\n\t--padding-form-input: 16px;\n\t--card-padding: 40px;\n\t--card-margin-bottom: 24px;\n\n\t/* Dimensions */\n\t--container-width: 560px;\n\t--submit-btn-height: 56px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 24px 48px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.6;\n}"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "58765db8-cf3d-4b84-962b-f68bfcdc3b08",
+      "name": "On form submission",
+      "webhookId": "3377e93b-7939-410d-94fa-0dec661a5998"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI",
+          "mode": "list",
+          "cachedResultName": "Versand Probepackete",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Bestellungen",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IsMoorg-sUZl8dnoANsDEVs8PH-b02IZl2xslDXdzUI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.Nachname }}",
+            "straße": "={{ $json['Straße'] }} {{ $json.Hausnummer }}",
+            "plz": "={{ $json.Postleitzahl }}",
+            "stadt": "={{ $json.Ort }}",
+            "telefon": "={{ $json.Telefonnummer }}",
+            "email": "={{ $json['E-Mail'] }}",
+            "vorname": "={{ $json.Vorname }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "vorname",
+              "displayName": "vorname",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "straße",
+              "displayName": "straße",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "plz",
+              "displayName": "plz",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "stadt",
+              "displayName": "stadt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "telefon",
+              "displayName": "telefon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "versendet",
+              "displayName": "versendet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "465e1970-5841-4ad8-8874-5daee205fd00",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9YDtaERQxjxKX9cR",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "accounts@oliver-jung.dev",
+        "toEmail": "={{ $json.email }}",
+        "subject": "Deine Probeabo Bestellung bei Schönröst",
+        "emailFormat": "both",
+        "text": "=Betreff: Bitte bestätige deine Bestellung – dein Schönröst Probepaket\n \nHallo {{ $('On form submission').item.json.Vorname }},\n \nschön, dass du Schönröst kennenlernen möchtest! Damit wir sicher sind, dass die Bestellung wirklich von dir kommt, bestätige sie bitte mit einem Klick. Erst danach rösten wir deinen Kaffee und schicken ihn los.\n \n>> Bestellung bestätigen:\n<Hier kommt der Bestätigungslink hin>\n \n \nDEINE BESTELLUNG\n----------------------------------------\nSchönröst Probepaket                0,00 €\n3 Sorten zum Kennenlernen, frisch geröstet\n----------------------------------------\n \nLieferadresse:\n{{ $('On form submission').item.json.Nachname }} {{ $('On form submission').item.json.Vorname }} \n{{ $('On form submission').item.json['Straße'] }} {{ $('On form submission').item.json.Hausnummer }}\n{{ $('On form submission').item.json.Postleitzahl }} {{ $('On form submission').item.json.Ort }}\n \nDu hast nichts bestellt? Dann ignoriere diese E-Mail einfach. Ohne Bestätigung wird nichts verschickt.\n \nBis gleich in deiner Tasse,\ndein Schönröst-Team\n \n--\nSchönröst GmbH · Espressoweg 1, 12345 Kaffeedorf\nVertreten durch: Lungo Ristretto · DE-Testprojekt · USt-IdNr.: USt-Id123456\nImpressum: http://127.0.0.1:5500/index.html\nDatenschutz: http://127.0.0.1:5500/index.html\nKontakt: info@schoenroest.de\n ",
+        "html": "=<!DOCTYPE html>\n<html lang=\"de\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n<meta name=\"x-apple-disable-message-reformatting\">\n<meta name=\"color-scheme\" content=\"light\">\n<meta name=\"supported-color-schemes\" content=\"light\">\n<title>Bitte bestätige deine Bestellung</title>\n<!--[if mso]>\n<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>\n<![endif]-->\n<link href=\"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap\" rel=\"stylesheet\">\n<style>\n  body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }\n  table, td { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }\n  img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }\n  a { color: #B4471F; }\n  @media screen and (max-width: 620px) {\n    .container { width: 100% !important; }\n    .px { padding-left: 24px !important; padding-right: 24px !important; }\n    .h1 { font-size: 28px !important; }\n    .btn a { display: block !important; }\n  }\n</style>\n</head>\n<body style=\"margin:0; padding:0; background-color:#F5F3EF;\">\n\n<!-- Preheader (Vorschautext im Posteingang) -->\n<div style=\"display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#F5F3EF;\">\n  Nur noch ein Klick: Bestätige deine Bestellung, damit wir dein Probepaket rösten und verschicken können.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;\n</div>\n\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#F5F3EF;\">\n  <tr>\n    <td align=\"center\" style=\"padding:40px 12px;\">\n\n      <table role=\"presentation\" class=\"container\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px; max-width:600px;\">\n\n        <!-- Logo -->\n        <tr>\n          <td align=\"center\" style=\"padding:0 0 28px 0;\">\n            <a href=\"http://127.0.0.1:5500/index.html\" style=\"text-decoration:none; color:#1B1916; font-family:'Space Grotesk', Arial, Helvetica, sans-serif; font-size:24px; font-weight:700; letter-spacing:-0.02em;\">Schönröst</a>\n          </td>\n        </tr>\n\n        <!-- Karte -->\n        <tr>\n          <td style=\"background-color:#FFFFFF; border-radius:24px;\">\n            <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n\n              <!-- Kopf -->\n              <tr>\n                <td class=\"px\" style=\"padding:44px 48px 0 48px; font-family:Inter, Arial, Helvetica, sans-serif;\">\n                  <span style=\"display:inline-block; padding:6px 12px; border-radius:999px; background-color:#EAD9CC; color:#8F3516; font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;\">Nur noch ein Schritt</span>\n                  <h1 class=\"h1\" style=\"margin:18px 0 0 0; font-family:'Space Grotesk', Arial, Helvetica, sans-serif; font-size:32px; line-height:1.15; font-weight:600; letter-spacing:-0.03em; color:#1B1916;\">Bitte bestätige deine Bestellung</h1>\n                </td>\n              </tr>\n\n              <!-- Text -->\n              <tr>\n                <td class=\"px\" style=\"padding:20px 48px 0 48px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:16px; line-height:1.6; color:#1B1916;\">\n                  <p style=\"margin:0 0 16px 0;\">Hallo {{ $('On form submission').item.json.Vorname }},</p>\n                  <p style=\"margin:0; color:#5E5850;\">schön, dass du Schönröst kennenlernen möchtest! Damit wir sicher sind, dass die Bestellung wirklich von dir kommt, bestätige sie bitte mit einem Klick. Erst danach rösten wir deinen Kaffee und schicken ihn los.</p>\n                </td>\n              </tr>\n\n              <!-- Button -->\n              <tr>\n                <td class=\"px btn\" align=\"left\" style=\"padding:32px 48px 0 48px;\">\n                  <!--[if mso]>\n                  <v:roundrect xmlns:v=\"urn:schemas-microsoft-com:vml\" href=\"http://127.0.0.1:5500/index.html\" style=\"height:56px; v-text-anchor:middle; width:300px;\" arcsize=\"50%\" stroke=\"f\" fillcolor=\"#B4471F\">\n                    <w:anchorlock/>\n                    <center style=\"color:#FFFFFF; font-family:Arial, sans-serif; font-size:16px; font-weight:bold;\">Bestellung bestätigen</center>\n                  </v:roundrect>\n                  <![endif]-->\n                  <!--[if !mso]><!-->\n                  <a href=\"http://127.0.0.1:5500/index.html\" style=\"display:inline-block; padding:18px 36px; border-radius:999px; background-color:#B4471F; color:#FFFFFF; font-family:Inter, Arial, Helvetica, sans-serif; font-size:16px; font-weight:600; line-height:20px; text-decoration:none; text-align:center;\">Bestellung bestätigen</a>\n                  <!--<![endif]-->\n                </td>\n              </tr>\n              <!-- Bestellübersicht -->\n              <tr>\n                <td class=\"px\" style=\"padding:36px 48px 0 48px;\">\n                  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#F5F3EF; border-radius:16px;\">\n                    <tr>\n                      <td style=\"padding:24px 24px 8px 24px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:12px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#5E5850;\">Deine Bestellung</td>\n                    </tr>\n                    <tr>\n                      <td style=\"padding:0 24px;\">\n                        <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"font-family:Inter, Arial, Helvetica, sans-serif; font-size:15px; line-height:1.5; color:#1B1916;\">\n                          <tr>\n                            <td style=\"padding:8px 0; border-bottom:1px solid #E2DDD5;\">\n                              <strong style=\"font-weight:600;\">Schönröst Probepaket</strong><br>\n                              <span style=\"color:#5E5850; font-size:14px;\">3 Sorten zum Kennenlernen, frisch geröstet</span>\n                            </td>\n                            <td align=\"right\" valign=\"top\" style=\"padding:8px 0; border-bottom:1px solid #E2DDD5; font-family:'Space Grotesk', Arial, Helvetica, sans-serif; font-weight:600; white-space:nowrap;\">0,00&nbsp;€</td>\n                          </tr>\n                        </table>\n                      </td>\n                    </tr>\n                    <tr>\n                      <td style=\"padding:16px 24px 24px 24px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:14px; line-height:1.55; color:#1B1916;\">\n                        <span style=\"color:#5E5850;\">Lieferadresse</span><br>\n                        {{ $('On form submission').item.json.Vorname }} {{ $('On form submission').item.json.Nachname }}<br>\n                        {{ $('On form submission').item.json['Straße'] }} {{ $('On form submission').item.json.Hausnummer }}<br>\n                        {{ $('On form submission').item.json.Postleitzahl }} {{ $('On form submission').item.json.Ort }}<br>\n                      </td>\n                    </tr>\n                  </table>\n                </td>\n              </tr>\n\n              <!-- Fallback-Link -->\n              <tr>\n                <td class=\"px\" style=\"padding:28px 48px 0 48px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:13px; line-height:1.55; color:#5E5850;\">\n                  Der Button funktioniert nicht? Kopiere diesen Link in deinen Browser:<br>\n                  <a href=\"http://127.0.0.1:5500/index.html\" style=\"color:#B4471F; word-break:break-all;\">http://127.0.0.1:5500/index.html</a>\n                </td>\n              </tr>\n\n              <!-- Hinweis -->\n              <tr>\n                <td class=\"px\" style=\"padding:24px 48px 44px 48px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:13px; line-height:1.55; color:#5E5850;\">\n                  <div style=\"border-top:1px solid #EDE9E2; padding-top:20px;\">\n                    Du hast nichts bestellt? Dann ignoriere diese E-Mail einfach. Ohne Bestätigung wird nichts verschickt und deine Daten werden nach Ablauf des Links gelöscht.\n                  </div>\n                </td>\n              </tr>\n\n            </table>\n          </td>\n        </tr>\n\n        <!-- Gruß -->\n        <tr>\n          <td class=\"px\" style=\"padding:28px 48px 0 48px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:15px; line-height:1.6; color:#1B1916; text-align:center;\">\n            Bis gleich in deiner Tasse,<br>\n            <strong style=\"font-weight:600;\">dein Schönröst-Team</strong>\n          </td>\n        </tr>\n\n        <!-- Footer / Impressum -->\n        <tr>\n          <td class=\"px\" style=\"padding:32px 48px 0 48px; font-family:Inter, Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#6E675E; text-align:center;\">\n            Schönröst GmbH · Espressoweg 1, 12345 Kaffeedorf<br>\n            Vertreten durch: Lungo Ristretto · DE-Testprojekt · USt-IdNr.: USt-Id123456<br>\n            <a href=\"http://127.0.0.1:5500/index.html\" style=\"color:#6E675E;\">Impressum</a> &nbsp;·&nbsp;\n            <a href=\"http://127.0.0.1:5500/index.html\" style=\"color:#6E675E;\">Datenschutz</a> &nbsp;·&nbsp;\n            <a href=\"mailto:http://127.0.0.1:5500/index.html\" style=\"color:#6E675E;\">http://127.0.0.1:5500/index.html</a>\n          </td>\n        </tr>\n\n      </table>\n\n    </td>\n  </tr>\n</table>\n\n</body>\n</html>\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "863d25b4-e3d3-4bd8-a00d-60a6b3a2f680",
+      "name": "Send an Email",
+      "webhookId": "2e03afd9-543f-44e5-a0ee-2f208b756be6",
+      "credentials": {
+        "smtp": {
+          "id": "02vukmwZq0K7uIQ6",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Vorname": "Manni",
+          "Nachname": "Mammut",
+          "Straße": "Einzeit Straße",
+          "Hausnummer": "2",
+          "Postleitzahl": "12345",
+          "Ort": "Tundra",
+          "Telefonnummer": "",
+          "E-Mail": "manni@oliver-jung.dev",
+          "submittedAt": "2026-12-10T04:23:21.229-05:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c62f30da-d0b3-4fab-a432-309a74fc3629",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bc82279b57eaa48239bc0f294909f519d7e1745a39afe4fc25ff4800da60e890"
+  },
+  "nodeGroups": [],
+  "id": "AJkkywcBXf8e3YEo",
+  "tags": []
+}
